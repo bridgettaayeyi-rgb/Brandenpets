@@ -1,0 +1,4536 @@
+
+/* =====================================================
+   brandenpets
+   PET CATALOGUE STYLESHEET
+   PHASE 5E.2
+===================================================== */
+
+
+/* =====================================================
+   01. PAGE DESIGN TOKENS
+===================================================== */
+
+.pets-catalogue {
+    --pets-primary: #AD6246;
+    --pets-primary-dark: #87452F;
+    --pets-primary-light: #D69B83;
+    --pets-primary-soft: #F3E3DB;
+
+    --pets-cream: #F5EFE6;
+    --pets-background: #F8F7F4;
+    --pets-dark: #302721;
+    --pets-muted: #766B62;
+    --pets-border: #E5DED5;
+    --pets-white: #FFFFFF;
+
+    --pets-success: #467259;
+    --pets-warning: #9A702D;
+
+    --pets-shadow:
+        0 12px 35px rgba(48, 39, 33, 0.07);
+
+    --pets-transition:
+        300ms cubic-bezier(0.22, 1, 0.36, 1);
+
+    background: var(--pets-background);
+    color: var(--pets-dark);
+    overflow-x: clip;
+}
+
+.pets-catalogue [hidden] {
+    display: none !important;
+}
+
+.pets-catalogue h1,
+.pets-catalogue h2,
+.pets-catalogue h3 {
+    font-family: var(--font-heading, Georgia, serif);
+    color: var(--pets-dark);
+}
+
+.pets-catalogue p {
+    line-height: 1.8;
+}
+
+.pets-catalogue section[id] {
+    scroll-margin-top: 145px;
+}
+
+
+/* =====================================================
+   02. SHARED TYPOGRAPHY
+===================================================== */
+
+.pets-eyebrow {
+    display: inline-block;
+    margin-bottom: 14px;
+    color: #AD6246;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    line-height: 1.6;
+    text-transform: uppercase;
+}
+
+.pets-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 28px;
+    margin-bottom: 36px;
+}
+
+.pets-section-heading h2 {
+    margin: 0 0 12px;
+    font-size: clamp(2rem, 3.2vw, 3.2rem);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+}
+
+.pets-section-heading p {
+    max-width: 610px;
+    margin: 0;
+    color: var(--pets-muted);
+    font-size: 0.95rem;
+}
+
+.pets-section-heading--centred {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0;
+}
+
+.pets-text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #AD6246;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 250ms ease;
+}
+
+.pets-text-link:hover {
+    color: #87452F;
+    text-decoration: underline;
+    text-underline-offset: 5px;
+}
+
+
+/* =====================================================
+   03. BUTTONS
+===================================================== */
+
+.pets-catalogue .btn {
+    min-height: 48px;
+    padding: 13px 24px;
+    border-radius: 50px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    transition:
+        background var(--pets-transition),
+        color var(--pets-transition),
+        border-color var(--pets-transition),
+        transform var(--pets-transition),
+        box-shadow var(--pets-transition);
+}
+
+.pets-catalogue .btn-primary {
+    background: var(--pets-primary);
+    color: var(--pets-white);
+    border: 1px solid var(--pets-primary);
+}
+
+.pets-catalogue .btn-primary:hover {
+    background: var(--pets-primary-dark);
+    border-color: var(--pets-primary-dark);
+    transform: translateY(-2px);
+    box-shadow:
+        0 8px 22px rgba(135, 69, 47, 0.18);
+}
+
+.pets-catalogue .btn-outline {
+    background: transparent;
+    border: 1px solid var(--pets-primary);
+    color: var(--pets-primary);
+}
+
+.pets-catalogue .btn-outline:hover {
+    background: var(--pets-primary);
+    color: var(--pets-white);
+}
+
+
+/* =====================================================
+   04. HERO BANNER
+===================================================== */
+
+.pets-hero {
+    position: relative;
+    isolation: isolate;
+
+    display: flex;
+    align-items: center;
+
+    min-height: 570px;
+    padding: 85px 0;
+
+    overflow: hidden;
+
+    background: #544136;
+
+    border-radius: 0 0 40px 40px;
+}
+
+.pets-hero__image {
+    position: absolute;
+    inset: 0;
+    z-index: -3;
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center 45%;
+
+    animation: pets-hero-image 1.4s ease both;
+}
+
+.pets-hero__overlay {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+
+    background: linear-gradient(
+        90deg,
+        rgba(32, 24, 19, 0.83) 0%,
+        rgba(32, 24, 19, 0.65) 34%,
+        rgba(32, 24, 19, 0.25) 70%,
+        rgba(32, 24, 19, 0.06) 100%
+    );
+}
+
+.pets-hero__content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    color: var(--pets-white);
+    animation: pets-content-enter 800ms ease both;
+}
+
+.pets-hero .breadcrumbs {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+
+    margin-bottom: 32px;
+
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.78);
+}
+
+.pets-hero .breadcrumbs a,
+.pets-hero .breadcrumbs span {
+    color: inherit;
+}
+
+.pets-hero .breadcrumbs a:hover {
+    color: var(--pets-white);
+}
+
+.pets-hero .pets-eyebrow {
+    color: #F0C5AF;
+    margin-bottom: 20px;
+}
+
+.pets-hero h1 {
+    max-width: 790px;
+    margin: 0 0 24px;
+
+    color: var(--pets-white);
+
+    font-size: clamp(3rem, 5.4vw, 5.5rem);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.045em;
+}
+
+.pets-hero h1 em {
+    display: block;
+    color: #F1C7B2;
+    font-weight: 400;
+}
+
+.pets-hero p {
+    max-width: 510px;
+    margin: 0 0 32px;
+
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1rem;
+    line-height: 1.85;
+}
+
+.pets-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+}
+
+.pets-hero__actions .btn {
+    min-height: 54px;
+    padding: 15px 28px;
+}
+
+.pets-catalogue .pets-hero__secondary {
+    background: rgba(255, 255, 255, 0.07);
+    color: var(--pets-white);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(6px);
+}
+
+.pets-catalogue .pets-hero__secondary:hover {
+    background: var(--pets-white);
+    color: var(--pets-dark);
+    border-color: var(--pets-white);
+}
+
+@keyframes pets-hero-image {
+    from {
+        transform: scale(1.045);
+        opacity: 0.65;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes pets-content-enter {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =====================================================
+   05. INTRODUCTION
+===================================================== */
+
+.pets-introduction {
+    display: grid;
+    grid-template-columns: 1fr 0.85fr;
+    align-items: center;
+    gap: clamp(35px, 7vw, 110px);
+
+    padding-top: 90px;
+    padding-bottom: 90px;
+}
+
+.pets-introduction__content h2 {
+    margin: 0 0 24px;
+
+    font-size: clamp(2.5rem, 4.3vw, 4.2rem);
+    font-weight: 500;
+    line-height: 1.12;
+    letter-spacing: -0.04em;
+}
+
+.pets-introduction__content h2 em {
+    display: block;
+    color: var(--pets-primary);
+    font-weight: 400;
+}
+
+.pets-introduction__content p {
+    max-width: 600px;
+    margin: 0;
+    color: var(--pets-muted);
+    font-size: 1rem;
+}
+
+.pets-introduction__values {
+    display: flex;
+    flex-direction: column;
+}
+
+.pets-value {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+
+    padding: 23px 0;
+    border-bottom: 1px solid var(--pets-border);
+}
+
+.pets-value:first-child {
+    padding-top: 0;
+}
+
+.pets-value:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.pets-value__number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 48px;
+    width: 48px;
+    height: 48px;
+
+    border-radius: 50%;
+
+    background: var(--pets-primary-soft);
+    color: var(--pets-primary-dark);
+
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.pets-value h3 {
+    margin: 2px 0 6px;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.pets-value p {
+    margin: 0;
+    color: var(--pets-muted);
+    font-size: 0.87rem;
+    line-height: 1.7;
+}
+
+
+/* =====================================================
+   06. FEATURED PETS
+===================================================== */
+
+.pets-featured {
+    padding: 65px 0 75px;
+    background: var(--pets-cream);
+}
+
+.pets-featured-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 26px;
+}
+
+.pets-featured-grid .pet-card {
+    height: 100%;
+}
+
+
+/* =====================================================
+   07. SPECIES NAVIGATION
+===================================================== */
+
+.pets-species-section {
+    padding-top: 65px;
+    padding-bottom: 40px;
+}
+
+.pets-species-heading {
+    text-align: center;
+    margin-bottom: 26px;
+}
+
+.pets-species-heading h2 {
+    margin: 0;
+    font-size: clamp(1.8rem, 3vw, 2.7rem);
+    font-weight: 500;
+    letter-spacing: -0.025em;
+}
+
+.pets-species-tabs {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.pets-species-tab {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    min-height: 44px;
+    padding: 10px 24px;
+
+    background: var(--pets-white);
+    color: var(--pets-muted);
+
+    border: 1px solid var(--pets-border);
+    border-radius: 50px;
+
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+
+    transition: all var(--pets-transition);
+}
+
+.pets-species-tab:hover {
+    border-color: var(--pets-primary);
+    color: var(--pets-primary);
+    transform: translateY(-2px);
+}
+
+.pets-species-tab.is-active {
+    background: var(--pets-primary);
+    border-color: var(--pets-primary);
+    color: var(--pets-white);
+
+    box-shadow:
+        0 5px 15px rgba(173, 98, 70, 0.18);
+}
+
+
+/* =====================================================
+   08. CATALOGUE LAYOUT
+===================================================== */
+
+.pets-results {
+    padding-top: 45px;
+    padding-bottom: 90px;
+}
+
+.pets-catalogue-layout {
+    display: grid;
+    grid-template-columns: 265px minmax(0, 1fr);
+    align-items: start;
+    gap: 30px;
+}
+
+.pets-filter-sidebar,
+.pets-results-content {
+    min-width: 0;
+}
+
+.pets-filter-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.pets-results-content {
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* =====================================================
+   09. FILTER FORM
+===================================================== */
+
+.pets-filter-form {
+    padding: 24px 20px;
+
+    background: var(--pets-white);
+    border: 1px solid var(--pets-border);
+    border-radius: 18px;
+
+    box-shadow: var(--pets-shadow);
+}
+
+.pets-filter-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    margin-bottom: 24px;
+    padding-bottom: 18px;
+
+    border-bottom: 1px solid var(--pets-border);
+}
+
+.pets-filter-heading h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.pets-filter-clear {
+    color: var(--pets-primary);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.pets-filter-clear:hover {
+    color: var(--pets-primary-dark);
+    text-decoration: underline;
+}
+
+.pets-filter-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    margin-bottom: 19px;
+    min-width: 0;
+}
+
+.pets-filter-field label,
+.pets-price-filter legend {
+    color: var(--pets-dark);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.pets-filter-field input,
+.pets-filter-field select,
+.pets-sort select {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+
+    padding: 11px 12px;
+
+    background: var(--pets-background);
+    color: var(--pets-dark);
+
+    border: 1px solid var(--pets-border);
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 0.82rem;
+
+    outline: none;
+
+    transition:
+        border-color var(--pets-transition),
+        box-shadow var(--pets-transition),
+        background var(--pets-transition);
+}
+
+.pets-filter-field input::placeholder {
+    color: #A0968D;
+}
+
+.pets-filter-field input:focus,
+.pets-filter-field select:focus,
+.pets-sort select:focus {
+    background: var(--pets-white);
+    border-color: var(--pets-primary);
+
+    box-shadow:
+        0 0 0 3px rgba(173, 98, 70, 0.12);
+}
+
+.pets-filter-field select,
+.pets-sort select {
+    cursor: pointer;
+}
+
+.pets-filter-hint {
+    color: var(--pets-muted);
+    font-size: 0.68rem;
+    line-height: 1.6;
+}
+
+
+/* =====================================================
+   10. PRICE RANGE
+===================================================== */
+
+.pets-price-filter {
+    min-width: 0;
+    margin: 0 0 20px;
+    padding: 0;
+    border: 0;
+}
+
+.pets-price-filter legend {
+    margin-bottom: 12px;
+    padding: 0;
+}
+
+.pets-price-filter__inputs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.pets-price-filter__inputs .pets-filter-field {
+    margin-bottom: 0;
+}
+
+.pets-price-filter__inputs label {
+    color: var(--pets-muted);
+    font-size: 0.7rem;
+    font-weight: 500;
+}
+
+.pets-price-filter__inputs input {
+    padding-left: 9px;
+    padding-right: 9px;
+}
+
+
+/* =====================================================
+   11. VACCINATION CHECKBOX
+===================================================== */
+
+.pets-filter-checkbox {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+
+    padding: 16px 12px;
+    margin-bottom: 22px;
+
+    background: var(--pets-cream);
+    border: 1px solid transparent;
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    transition:
+        background var(--pets-transition),
+        border-color var(--pets-transition);
+}
+
+.pets-filter-checkbox:hover {
+    border-color: var(--pets-primary-light);
+}
+
+.pets-filter-checkbox:has(input:checked) {
+    background: var(--pets-primary-soft);
+    border-color: var(--pets-primary-light);
+}
+
+.pets-filter-checkbox input {
+    flex: 0 0 16px;
+    width: 16px;
+    height: 16px;
+    margin: 2px 0 0;
+
+    accent-color: var(--pets-primary);
+    cursor: pointer;
+}
+
+.pets-filter-checkbox strong {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.pets-filter-checkbox small {
+    display: block;
+    color: var(--pets-muted);
+    font-size: 0.68rem;
+    line-height: 1.6;
+}
+
+.pets-filter-submit {
+    width: 100%;
+}
+
+.pets-filter-feedback {
+    margin-bottom: 15px;
+    padding: 12px;
+
+    color: #A13C35;
+    background: #FFF1EF;
+
+    border: 1px solid #EBC6C2;
+    border-radius: 8px;
+
+    font-size: 0.75rem;
+    line-height: 1.6;
+}
+
+
+/* =====================================================
+   12. FILTER SIDEBAR HELP CARD
+===================================================== */
+
+.pets-filter-help {
+    padding: 25px 22px;
+
+    background: var(--pets-cream);
+    border: 1px solid var(--pets-border);
+    border-radius: 18px;
+}
+
+.pets-filter-help .pets-eyebrow {
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+}
+
+.pets-filter-help h3 {
+    margin: 0 0 12px;
+    font-size: 1.4rem;
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+.pets-filter-help p {
+    margin: 0 0 18px;
+    color: var(--pets-muted);
+    font-size: 0.82rem;
+    line-height: 1.7;
+}
+
+
+/* =====================================================
+   13. RESULTS TOOLBAR
+===================================================== */
+
+.pets-results-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+
+    min-height: 64px;
+    padding: 14px 18px;
+    margin-bottom: 22px;
+
+    background: var(--pets-white);
+    border: 1px solid var(--pets-border);
+    border-radius: 12px;
+}
+
+.pets-results-count {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.pets-results-count strong {
+    font-size: 0.92rem;
+    font-weight: 700;
+}
+
+.pets-results-count span {
+    color: var(--pets-muted);
+    font-size: 0.78rem;
+}
+
+.pets-sort {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.pets-sort label {
+    color: var(--pets-muted);
+    font-size: 0.76rem;
+    white-space: nowrap;
+}
+
+.pets-sort select {
+    width: auto;
+    max-width: 190px;
+    min-height: 36px;
+    padding: 7px 10px;
+    font-size: 0.75rem;
+}
+
+.pets-sort-apply {
+    padding: 8px 12px;
+
+    background: var(--pets-primary-soft);
+    color: var(--pets-primary-dark);
+
+    border: 0;
+    border-radius: 6px;
+
+    font-family: inherit;
+    font-size: 0.72rem;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: all var(--pets-transition);
+}
+
+.pets-sort-apply:hover {
+    background: var(--pets-primary);
+    color: var(--pets-white);
+}
+
+
+/* =====================================================
+   14. ACTIVE FILTER TAGS
+===================================================== */
+
+.pets-active-filters {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+
+    margin-bottom: 24px;
+}
+
+.pets-filter-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    max-width: 100%;
+    padding: 7px 13px;
+
+    background: var(--pets-primary-soft);
+    color: var(--pets-primary-dark);
+
+    border: 1px solid transparent;
+    border-radius: 30px;
+
+    font-size: 0.73rem;
+    font-weight: 500;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+
+    transition: all var(--pets-transition);
+}
+
+.pets-filter-tag span {
+    flex-shrink: 0;
+    font-size: 1rem;
+    line-height: 1;
+}
+
+.pets-filter-tag:hover {
+    background: var(--pets-white);
+    border-color: var(--pets-primary);
+}
+
+
+/* =====================================================
+   15. PET CATALOGUE GRID
+===================================================== */
+
+.pets-catalogue-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 22px;
+}
+
+.pets-catalogue-grid .pet-card {
+    min-width: 0;
+    height: 100%;
+}
+
+
+/* =====================================================
+   16. REUSABLE PET CARD
+   Catalogue-specific refinements
+===================================================== */
+
+.pets-catalogue .pet-card {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    background: var(--pets-white);
+
+    border: 1px solid var(--pets-border);
+    border-radius: 18px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 5px 18px rgba(48, 39, 33, 0.04);
+
+    transition:
+        transform var(--pets-transition),
+        box-shadow var(--pets-transition),
+        border-color var(--pets-transition);
+}
+
+@media (hover: hover) {
+
+    .pets-catalogue .pet-card:hover {
+        transform: translateY(-6px);
+        border-color: var(--pets-primary-light);
+
+        box-shadow:
+            0 16px 36px rgba(48, 39, 33, 0.1);
+    }
+
+}
+
+
+/* =====================================================
+   17. PET CARD PHOTOGRAPHY
+===================================================== */
+
+.pets-catalogue .pet-card__media {
+    position: relative;
+    aspect-ratio: 1.12;
+    overflow: hidden;
+    background: var(--pets-cream);
+}
+
+.pets-catalogue .pet-card__image-link {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.pets-catalogue .pet-card__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    transition:
+        transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pets-catalogue .pet-card:hover .pet-card__image {
+    transform: scale(1.065);
+}
+
+.pets-catalogue .pet-card__image-overlay {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        0deg,
+        rgba(48, 39, 33, 0.23),
+        transparent 45%
+    );
+
+    pointer-events: none;
+}
+
+
+/* =====================================================
+   18. PET STATUS INDICATORS
+===================================================== */
+
+.pets-catalogue .pet-card__status {
+    position: absolute;
+    top: 13px;
+    left: 13px;
+    z-index: 2;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    padding: 7px 11px;
+
+    border-radius: 30px;
+
+    background: var(--pets-white);
+    color: var(--pets-muted);
+
+    font-size: 0.67rem;
+    font-weight: 700;
+    line-height: 1.2;
+
+    box-shadow:
+        0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.pets-catalogue .pet-card__status--available {
+    background: #F0F8F2;
+    color: #467259;
+}
+
+.pets-catalogue .pet-card__status--reserved {
+    background: #FFF5E4;
+    color: #9A702D;
+}
+
+.pets-catalogue .pet-card__status--completed {
+    background: #F3E8E0;
+    color: #87452F;
+}
+
+.pets-catalogue .pet-card__status--unavailable {
+    background: #F0EEEB;
+    color: #766B62;
+}
+
+.pets-catalogue .pet-card__status-dot {
+    width: 7px;
+    height: 7px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.pets-catalogue .pet-card__featured {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 2;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 35px;
+    height: 35px;
+
+    background: var(--pets-white);
+    color: var(--pets-primary);
+
+    border-radius: 50%;
+}
+
+.pets-catalogue .pet-card__species {
+    position: absolute;
+    left: 13px;
+    bottom: 13px;
+
+    padding: 5px 10px;
+
+    background: rgba(255, 255, 255, 0.94);
+    color: var(--pets-dark);
+
+    border-radius: 30px;
+
+    font-size: 0.65rem;
+    font-weight: 600;
+}
+
+
+/* =====================================================
+   19. PET CARD CONTENT
+===================================================== */
+
+.pets-catalogue .pet-card__body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+
+    min-width: 0;
+    padding: 19px;
+}
+
+.pets-catalogue .pet-card__identity {
+    margin-bottom: 12px;
+}
+
+.pets-catalogue .pet-card__name {
+    margin: 0 0 5px;
+
+    font-size: 1.5rem;
+    font-weight: 500;
+    line-height: 1.2;
+
+    overflow-wrap: anywhere;
+}
+
+.pets-catalogue .pet-card__name a {
+    color: var(--pets-dark);
+    text-decoration: none;
+    transition: color var(--pets-transition);
+}
+
+.pets-catalogue .pet-card__name a:hover {
+    color: var(--pets-primary);
+}
+
+.pets-catalogue .pet-card__breed {
+    display: block;
+    color: var(--pets-primary);
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.pets-catalogue .pet-card__description {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+
+    min-height: 2.9em;
+    margin: 0 0 17px;
+
+    color: var(--pets-muted);
+    font-size: 0.79rem;
+    line-height: 1.65;
+
+    overflow: hidden;
+    overflow-wrap: anywhere;
+}
+
+
+/* =====================================================
+   20. PET CARD ATTRIBUTES
+===================================================== */
+
+.pets-catalogue .pet-card__attributes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+
+    padding: 14px 0;
+    margin-bottom: 15px;
+
+    border-top: 1px solid var(--pets-border);
+    border-bottom: 1px solid var(--pets-border);
+}
+
+.pets-catalogue .pet-card__attribute {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.pets-catalogue .pet-card__attribute-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 32px;
+    width: 32px;
+    height: 32px;
+
+    background: var(--pets-primary-soft);
+    color: var(--pets-primary);
+
+    border-radius: 50%;
+}
+
+.pets-catalogue .pet-card__attribute-icon svg {
+    width: 15px;
+    height: 15px;
+}
+
+.pets-catalogue .pet-card__attribute-label {
+    display: block;
+    margin-bottom: 3px;
+
+    color: var(--pets-muted);
+    font-size: 0.62rem;
+}
+
+.pets-catalogue .pet-card__attribute-value {
+    display: block;
+
+    color: var(--pets-dark);
+    font-size: 0.72rem;
+    font-weight: 600;
+    line-height: 1.4;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* =====================================================
+   21. PET CARD PRICE AND CTA
+===================================================== */
+
+.pets-catalogue .pet-card__pricing {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    margin-bottom: 18px;
+}
+
+.pets-catalogue .pet-card__price-label {
+    color: var(--pets-muted);
+    font-size: 0.7rem;
+}
+
+.pets-catalogue .pet-card__price {
+    color: var(--pets-primary-dark);
+    font-size: 1.15rem;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.pets-catalogue .pet-card__footer {
+    margin-top: auto;
+}
+
+.pets-catalogue .pet-card__button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+
+    width: 100%;
+    min-height: 44px;
+    padding: 11px 17px;
+
+    background: var(--pets-primary);
+    color: var(--pets-white);
+
+    border: 1px solid var(--pets-primary);
+    border-radius: 30px;
+
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.pets-catalogue .pet-card__button:hover {
+    background: var(--pets-primary-dark);
+    border-color: var(--pets-primary-dark);
+}
+
+.pets-catalogue .pet-card__button--outline {
+    background: transparent;
+    color: var(--pets-primary);
+    border-color: var(--pets-primary);
+}
+
+.pets-catalogue .pet-card__button--outline:hover {
+    background: var(--pets-primary);
+    color: var(--pets-white);
+}
+
+.pets-catalogue .pet-card__button-icon {
+    display: inline-flex;
+    flex-shrink: 0;
+
+    transition: transform var(--pets-transition);
+}
+
+.pets-catalogue .pet-card__button:hover
+.pet-card__button-icon {
+    transform: translate(2px, -2px);
+}
+
+
+/* =====================================================
+   22. EMPTY CATALOGUE STATE
+===================================================== */
+
+.pets-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 420px;
+    padding: 45px 25px;
+
+    background: var(--pets-white);
+    border: 1px dashed var(--pets-border);
+    border-radius: 18px;
+
+    text-align: center;
+}
+
+.pets-empty__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100px;
+    height: 100px;
+
+    margin-bottom: 25px;
+
+    background: var(--pets-primary-soft);
+    color: var(--pets-primary);
+
+    border-radius: 50%;
+}
+
+.pets-empty h3 {
+    margin: 0 0 14px;
+
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 500;
+}
+
+.pets-empty p {
+    max-width: 400px;
+    margin: 0 0 25px;
+
+    color: var(--pets-muted);
+    font-size: 0.9rem;
+}
+
+
+/* =====================================================
+   23. PAGINATION
+===================================================== */
+
+.pets-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 9px;
+
+    margin-top: 40px;
+}
+
+.pets-pagination a,
+.pets-pagination > span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 42px;
+    height: 42px;
+    padding: 0 10px;
+
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.pets-pagination a {
+    background: var(--pets-white);
+    color: var(--pets-dark);
+
+    border: 1px solid var(--pets-border);
+    border-radius: 50%;
+
+    text-decoration: none;
+
+    transition: all var(--pets-transition);
+}
+
+.pets-pagination a:hover {
+    color: var(--pets-primary);
+    border-color: var(--pets-primary);
+    transform: translateY(-2px);
+}
+
+.pets-pagination a.is-active {
+    background: var(--pets-primary);
+    color: var(--pets-white);
+    border-color: var(--pets-primary);
+}
+
+.pets-pagination > span {
+    color: var(--pets-muted);
+}
+
+
+/* =====================================================
+   24. PET ENQUIRY PROCESS
+===================================================== */
+
+.pets-process-section {
+    padding: 85px 0;
+    background: var(--pets-cream);
+}
+
+.pets-process-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+
+    margin-top: 42px;
+}
+
+.pets-process-card {
+    position: relative;
+
+    padding: 34px 28px;
+
+    background: var(--pets-white);
+    border: 1px solid var(--pets-border);
+    border-radius: 18px;
+
+    transition:
+        transform var(--pets-transition),
+        box-shadow var(--pets-transition);
+}
+
+.pets-process-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--pets-shadow);
+}
+
+.pets-process-card__number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 58px;
+    height: 58px;
+    margin-bottom: 25px;
+
+    background: var(--pets-primary-soft);
+    color: var(--pets-primary-dark);
+
+    border-radius: 50%;
+
+    font-family: var(--font-heading, Georgia, serif);
+    font-size: 1.4rem;
+}
+
+.pets-process-card h3 {
+    margin: 0 0 12px;
+
+    font-size: 1.45rem;
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+.pets-process-card p {
+    margin: 0;
+
+    color: var(--pets-muted);
+    font-size: 0.88rem;
+    line-height: 1.8;
+}
+
+.pets-process-notice {
+    max-width: 850px;
+    margin: 35px auto 0;
+    padding: 22px 28px;
+
+    background: rgba(255, 255, 255, 0.5);
+
+    border: 1px solid var(--pets-border);
+    border-left: 3px solid var(--pets-primary);
+    border-radius: 10px;
+
+    text-align: left;
+}
+
+.pets-process-notice strong {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.9rem;
+}
+
+.pets-process-notice p {
+    margin: 0;
+    color: var(--pets-muted);
+    font-size: 0.83rem;
+    line-height: 1.7;
+}
+
+
+/* =====================================================
+   25. PET CARE SUPPORT
+===================================================== */
+
+.pets-support {
+    padding-top: 85px;
+    padding-bottom: 75px;
+}
+
+.pets-support-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.pets-support-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    min-height: 235px;
+    padding: 30px;
+
+    background: var(--pets-white);
+    border: 1px solid var(--pets-border);
+    border-radius: 18px;
+
+    transition:
+        background var(--pets-transition),
+        border-color var(--pets-transition),
+        transform var(--pets-transition);
+}
+
+.pets-support-card:nth-child(2) {
+    background: var(--pets-cream);
+}
+
+.pets-support-card:nth-child(3) {
+    background: var(--pets-primary-soft);
+}
+
+.pets-support-card:hover {
+    border-color: var(--pets-primary-light);
+    transform: translateY(-4px);
+}
+
+.pets-support-card__label {
+    display: inline-block;
+    margin-bottom: 22px;
+
+    color: var(--pets-primary-dark);
+
+    font-size: 0.67rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+}
+
+.pets-support-card h3 {
+    margin: 0 0 12px;
+
+    font-size: 1.65rem;
+    font-weight: 500;
+}
+
+.pets-support-card p {
+    margin: 0 0 25px;
+
+    color: var(--pets-muted);
+    font-size: 0.87rem;
+    line-height: 1.75;
+}
+
+.pets-support-card .pets-text-link {
+    margin-top: auto;
+}
+
+
+/* =====================================================
+   26. FINAL CALL TO ACTION
+===================================================== */
+
+.pets-final-section {
+    padding-bottom: 90px;
+}
+
+.pets-final-cta {
+    position: relative;
+    isolation: isolate;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 35px;
+
+    padding: clamp(30px, 5vw, 65px);
+
+    background: var(--pets-dark);
+    color: var(--pets-white);
+
+    border-radius: 25px;
+    overflow: hidden;
+}
+
+.pets-final-cta::after {
+    position: absolute;
+    right: -80px;
+    top: -100px;
+    z-index: -1;
+
+    width: 360px;
+    height: 360px;
+
+    border: 65px solid rgba(255, 255, 255, 0.025);
+    border-radius: 50%;
+
+    content: "";
+    pointer-events: none;
+}
+
+.pets-final-cta .pets-eyebrow {
+    color: #E5B39B;
+}
+
+.pets-final-cta h2 {
+    max-width: 650px;
+    margin: 0 0 16px;
+
+    color: var(--pets-white);
+
+    font-size: clamp(2rem, 3.6vw, 3.3rem);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+}
+
+.pets-final-cta p {
+    max-width: 580px;
+    margin: 0;
+
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 0.92rem;
+}
+
+.pets-final-cta__actions {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    gap: 12px;
+}
+
+.pets-final-cta__actions .btn {
+    min-width: 205px;
+    justify-content: center;
+}
+
+.pets-final-cta .btn-outline {
+    color: var(--pets-white);
+    border-color: rgba(255, 255, 255, 0.45);
+}
+
+.pets-final-cta .btn-outline:hover {
+    background: var(--pets-white);
+    border-color: var(--pets-white);
+    color: var(--pets-dark);
+}
+
+
+/* =====================================================
+   27. ACCESSIBILITY
+===================================================== */
+
+.pets-catalogue a:focus-visible,
+.pets-catalogue button:focus-visible,
+.pets-catalogue input:focus-visible,
+.pets-catalogue select:focus-visible {
+    outline: 2px solid var(--pets-primary);
+    outline-offset: 4px;
+}
+
+.pets-hero a:focus-visible,
+.pets-final-cta a:focus-visible {
+    outline-color: #F1C7B2;
+}
+
+.pets-catalogue button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+
+/* =====================================================
+   28. LARGE DESKTOP
+===================================================== */
+
+@media (min-width: 1600px) {
+
+    .pets-hero {
+        min-height: 650px;
+    }
+
+    .pets-catalogue-layout {
+        grid-template-columns: 290px minmax(0, 1fr);
+        gap: 35px;
+    }
+
+    .pets-catalogue-grid {
+        gap: 26px;
+    }
+
+    .pets-featured-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 30px;
+    }
+
+}
+
+
+/* =====================================================
+   29. STANDARD DESKTOP
+===================================================== */
+
+@media (max-width: 1280px) {
+
+    .pets-catalogue-layout {
+        grid-template-columns: 240px minmax(0, 1fr);
+        gap: 22px;
+    }
+
+    .pets-catalogue-grid {
+        gap: 16px;
+    }
+
+    .pets-catalogue-grid .pet-card__body {
+        padding: 15px;
+    }
+
+    .pets-catalogue-grid .pet-card__attribute {
+        gap: 6px;
+    }
+
+    .pets-catalogue-grid .pet-card__attribute-icon {
+        flex-basis: 27px;
+        width: 27px;
+        height: 27px;
+    }
+
+}
+
+
+/* =====================================================
+   30. SMALL DESKTOP / LARGE TABLET
+===================================================== */
+
+@media (max-width: 1100px) {
+
+    .pets-hero {
+        min-height: 510px;
+        border-radius: 0 0 30px 30px;
+    }
+
+    .pets-catalogue-layout {
+        grid-template-columns: 235px minmax(0, 1fr);
+    }
+
+    .pets-catalogue-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .pets-introduction {
+        gap: 45px;
+        padding-top: 65px;
+        padding-bottom: 65px;
+    }
+
+    .pets-process-card,
+    .pets-support-card {
+        padding: 24px;
+    }
+
+}
+
+
+/* =====================================================
+   31. TABLET
+===================================================== */
+
+@media (max-width: 900px) {
+
+    .pets-hero {
+        min-height: 480px;
+    }
+
+    .pets-introduction {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .pets-introduction__values {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .pets-value {
+        flex-direction: column;
+        gap: 12px;
+        padding: 20px !important;
+
+        background: var(--pets-white);
+        border: 1px solid var(--pets-border);
+        border-radius: 14px;
+    }
+
+    .pets-featured-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .pets-catalogue-layout {
+        grid-template-columns: 210px minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    .pets-filter-form {
+        padding: 18px 14px;
+    }
+
+    .pets-filter-heading {
+        flex-wrap: wrap;
+    }
+
+    .pets-results-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .pets-process-grid,
+    .pets-support-grid {
+        gap: 15px;
+    }
+
+    .pets-process-card,
+    .pets-support-card {
+        padding: 20px;
+    }
+
+    .pets-final-cta {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .pets-final-cta__actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+}
+
+
+/* =====================================================
+   32. MOBILE
+===================================================== */
+
+@media (max-width: 768px) {
+
+    .pets-catalogue section[id] {
+        scroll-margin-top: 100px;
+    }
+
+    .pets-hero {
+        min-height: 470px;
+        padding: 65px 0;
+        border-radius: 0 0 24px 24px;
+    }
+
+    .pets-hero__image {
+        object-position: 65% center;
+    }
+
+    .pets-hero__overlay {
+        background: linear-gradient(
+            90deg,
+            rgba(32, 24, 19, 0.85),
+            rgba(32, 24, 19, 0.46)
+        );
+    }
+
+    .pets-hero h1 {
+        font-size: clamp(2.7rem, 7.5vw, 4rem);
+    }
+
+    .pets-hero p {
+        max-width: 440px;
+        font-size: 0.9rem;
+    }
+
+    .pets-hero .breadcrumbs {
+        margin-bottom: 25px;
+    }
+
+    .pets-hero__actions .btn {
+        min-height: 48px;
+        padding: 12px 20px;
+    }
+
+    .pets-introduction {
+        padding-top: 50px;
+        padding-bottom: 50px;
+    }
+
+    .pets-introduction__values {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .pets-value {
+        flex-direction: row;
+        align-items: flex-start;
+        padding: 17px !important;
+    }
+
+    .pets-value__number {
+        flex-basis: 42px;
+        width: 42px;
+        height: 42px;
+    }
+
+    .pets-section-heading {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+        margin-bottom: 25px;
+    }
+
+    .pets-section-heading--centred {
+        align-items: center;
+        gap: 0;
+    }
+
+    .pets-featured {
+        padding: 45px 0;
+    }
+
+    .pets-species-section {
+        padding-top: 45px;
+        padding-bottom: 25px;
+    }
+
+    .pets-species-tabs {
+        justify-content: flex-start;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+
+        padding: 5px 2px 12px;
+
+        scrollbar-width: thin;
+        scrollbar-color:
+            var(--pets-primary-light) transparent;
+    }
+
+    .pets-species-tab {
+        flex-shrink: 0;
+        min-height: 40px;
+        padding: 9px 19px;
+    }
+
+    .pets-results {
+        padding-top: 30px;
+        padding-bottom: 55px;
+    }
+
+    .pets-catalogue-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 25px;
+    }
+
+    .pets-filter-form {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+        gap: 15px;
+
+        padding: 22px;
+    }
+
+    .pets-filter-heading,
+    .pets-price-filter,
+    .pets-filter-checkbox,
+    .pets-filter-feedback,
+    .pets-filter-submit {
+        grid-column: 1 / -1;
+    }
+
+    .pets-filter-heading {
+        margin-bottom: 0;
+    }
+
+    .pets-filter-field,
+    .pets-price-filter,
+    .pets-filter-checkbox,
+    .pets-filter-feedback {
+        margin-bottom: 0;
+    }
+
+    .pets-filter-field input,
+    .pets-filter-field select,
+    .pets-sort select {
+        font-size: 16px;
+    }
+
+    .pets-filter-help {
+        display: none;
+    }
+
+    .pets-results-toolbar {
+        flex-direction: row;
+        align-items: center;
+        padding: 12px;
+    }
+
+    .pets-sort {
+        flex-wrap: wrap;
+    }
+
+    .pets-sort select {
+        max-width: 165px;
+    }
+
+    .pets-catalogue-grid,
+    .pets-featured-grid {
+        gap: 15px;
+    }
+
+    .pets-process-section {
+        padding: 50px 0;
+    }
+
+    .pets-process-grid,
+    .pets-support-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .pets-process-card,
+    .pets-support-card {
+        padding: 25px;
+    }
+
+    .pets-support-card {
+        min-height: auto;
+    }
+
+    .pets-process-notice {
+        padding: 18px 20px;
+    }
+
+    .pets-support {
+        padding-top: 50px;
+        padding-bottom: 45px;
+    }
+
+    .pets-final-section {
+        padding-bottom: 50px;
+    }
+
+    .pets-final-cta {
+        padding: 30px;
+        border-radius: 18px;
+    }
+
+}
+
+
+/* =====================================================
+   33. SMALL MOBILE
+===================================================== */
+
+@media (max-width: 480px) {
+
+    .pets-hero {
+        min-height: 440px;
+        padding: 45px 0;
+    }
+
+    .pets-hero h1 {
+        font-size: clamp(2.4rem, 10vw, 3rem);
+    }
+
+    .pets-hero__image {
+        object-position: 70% center;
+    }
+
+    .pets-hero__actions {
+        gap: 10px;
+    }
+
+    .pets-hero__actions .btn {
+        font-size: 0.75rem;
+        padding: 12px 17px;
+    }
+
+    .pets-eyebrow {
+        font-size: 0.65rem;
+        letter-spacing: 0.14em;
+    }
+
+    .pets-introduction__content h2 {
+        font-size: 2.5rem;
+    }
+
+    .pets-introduction__content p {
+        font-size: 0.9rem;
+    }
+
+    .pets-filter-form {
+        padding: 17px;
+        gap: 12px;
+    }
+
+    .pets-filter-field label {
+        font-size: 0.75rem;
+    }
+
+    .pets-filter-field input,
+    .pets-filter-field select {
+        padding: 10px 8px;
+    }
+
+    .pets-results-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .pets-sort {
+        justify-content: space-between;
+    }
+
+    .pets-sort select {
+        flex: 1;
+        max-width: none;
+    }
+
+    .pets-catalogue-grid,
+    .pets-featured-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 11px;
+    }
+
+    .pets-catalogue .pet-card {
+        border-radius: 12px;
+    }
+
+    .pets-catalogue .pet-card__media {
+        aspect-ratio: 0.95;
+    }
+
+    .pets-catalogue .pet-card__body {
+        padding: 12px;
+    }
+
+    .pets-catalogue .pet-card__name {
+        font-size: 1.15rem;
+    }
+
+    .pets-catalogue .pet-card__breed {
+        font-size: 0.68rem;
+    }
+
+    .pets-catalogue .pet-card__description {
+        font-size: 0.72rem;
+        margin-bottom: 10px;
+    }
+
+    .pets-catalogue .pet-card__status {
+        top: 8px;
+        left: 8px;
+        padding: 5px 7px;
+        font-size: 0.58rem;
+    }
+
+    .pets-catalogue .pet-card__featured {
+        top: 8px;
+        right: 8px;
+        width: 25px;
+        height: 25px;
+    }
+
+    .pets-catalogue .pet-card__featured svg {
+        width: 15px;
+        height: 15px;
+    }
+
+    .pets-catalogue .pet-card__species {
+        left: 8px;
+        bottom: 8px;
+        font-size: 0.6rem;
+    }
+
+    .pets-catalogue .pet-card__attributes {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        padding: 10px 0;
+        margin-bottom: 12px;
+    }
+
+    .pets-catalogue .pet-card__attribute-icon {
+        flex-basis: 25px;
+        width: 25px;
+        height: 25px;
+    }
+
+    .pets-catalogue .pet-card__attribute-icon svg {
+        width: 13px;
+        height: 13px;
+    }
+
+    .pets-catalogue .pet-card__attribute-value {
+        font-size: 0.68rem;
+    }
+
+    .pets-catalogue .pet-card__price {
+        font-size: 0.95rem;
+    }
+
+    .pets-catalogue .pet-card__button {
+        min-height: 39px;
+        padding: 9px 11px;
+        font-size: 0.68rem;
+    }
+
+    .pets-catalogue .pet-card__button-icon svg {
+        width: 14px;
+        height: 14px;
+    }
+
+    .pets-empty {
+        min-height: 340px;
+        padding: 30px 18px;
+    }
+
+    .pets-pagination {
+        gap: 6px;
+    }
+
+    .pets-pagination a,
+    .pets-pagination > span {
+        min-width: 34px;
+        height: 34px;
+        font-size: 0.75rem;
+    }
+
+    .pets-final-cta {
+        padding: 25px;
+    }
+
+    .pets-final-cta__actions {
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .pets-final-cta__actions .btn {
+        width: 100%;
+        min-width: 0;
+    }
+
+}
+
+
+/* =====================================================
+   34. EXTRA SMALL MOBILE
+===================================================== */
+
+@media (max-width: 360px) {
+
+    .pets-filter-form {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pets-catalogue-grid,
+    .pets-featured-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pets-catalogue .pet-card__media {
+        aspect-ratio: 1.15;
+    }
+
+    .pets-catalogue .pet-card__body {
+        padding: 18px;
+    }
+
+    .pets-catalogue .pet-card__name {
+        font-size: 1.4rem;
+    }
+
+    .pets-catalogue .pet-card__attributes {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pets-catalogue .pet-card__button {
+        font-size: 0.8rem;
+        min-height: 44px;
+    }
+
+    .pets-hero__actions {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+}
+
+
+/* =====================================================
+   35. REDUCED MOTION
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .pets-catalogue *,
+    .pets-catalogue *::before,
+    .pets-catalogue *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .pets-catalogue .pet-card:hover,
+    .pets-catalogue .pet-card:hover .pet-card__image,
+    .pets-catalogue .pets-process-card:hover,
+    .pets-catalogue .pets-support-card:hover,
+    .pets-catalogue .btn:hover {
+        transform: none;
+    }
+
+}
+
+/* =============================================
+   brandenpets
+   PHASE 5E.4 — INDIVIDUAL PET DETAILS
+============================================= */
+
+.pet-detail-page {
+    --pets-primary: #AD6246;
+    --pets-primary-dark: #87452F;
+    --pets-primary-light: #D69B83;
+    --pets-soft: #F3E3DB;
+    --pets-cream: #F5EFE6;
+    --pets-background: #F8F7F4;
+    --pets-dark: #302721;
+    --pets-muted: #766B62;
+    --pets-border: #E5DED5;
+    --pets-white: #FFFFFF;
+    --pets-transition: 300ms cubic-bezier(.22,.61,.36,1);
+
+    background: var(--pets-background);
+    color: var(--pets-dark);
+    padding-bottom: 90px;
+}
+
+.pet-detail-page [hidden] {
+    display: none !important;
+}
+
+.pet-detail-page [id] {
+    scroll-margin-top: 150px;
+}
+
+.pet-detail-page p {
+    line-height: 1.8;
+}
+
+.pet-detail-page button,
+.pet-detail-page input,
+.pet-detail-page textarea {
+    font-family: inherit;
+}
+
+
+/* =============================================
+   01. PAGE NAVIGATION
+============================================= */
+
+.pet-detail-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding-top: 35px;
+    padding-bottom: 35px;
+}
+
+.pet-detail-navigation .breadcrumbs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+}
+
+.pet-detail-navigation .breadcrumbs a {
+    color: var(--pets-muted);
+    transition: color var(--pets-transition);
+}
+
+.pet-detail-navigation .breadcrumbs a:hover {
+    color: var(--pets-primary);
+}
+
+.pet-detail-navigation .breadcrumbs [aria-current] {
+    color: var(--pets-dark);
+    font-weight: 600;
+}
+
+.pet-detail-page .pets-text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--pets-primary);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color var(--pets-transition);
+}
+
+.pet-detail-page .pets-text-link:hover {
+    color: var(--pets-primary-dark);
+    text-decoration: underline;
+    text-underline-offset: 5px;
+}
+
+
+/* =============================================
+   02. MAIN PROFILE LAYOUT
+============================================= */
+
+.pet-detail-overview {
+    padding-bottom: 65px;
+}
+
+.pet-detail-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr)
+                           minmax(0, .92fr);
+    align-items: start;
+    gap: clamp(35px, 5vw, 85px);
+}
+
+.pet-detail-gallery,
+.pet-detail-information {
+    min-width: 0;
+}
+
+.pet-detail-gallery {
+    animation: pet-detail-enter .8s ease both;
+}
+
+.pet-detail-information {
+    animation: pet-detail-enter .8s .12s ease both;
+}
+
+@keyframes pet-detail-enter {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =============================================
+   03. MAIN PET PHOTOGRAPH
+============================================= */
+
+.pet-detail-main-image {
+    position: relative;
+    aspect-ratio: 4 / 4.5;
+    overflow: hidden;
+    border-radius: 28px;
+    background: var(--pets-cream);
+}
+
+.pet-detail-main-image > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition:
+        opacity 200ms ease,
+        transform 700ms ease;
+}
+
+.pet-detail-main-image:hover > img {
+    transform: scale(1.025);
+}
+
+.pet-detail-main-image > img.is-changing {
+    opacity: .4;
+}
+
+.pet-detail-image-badges {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    right: 20px;
+    display: flex;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+    pointer-events: none;
+}
+
+
+/* =============================================
+   04. AVAILABILITY BADGES
+============================================= */
+
+.pet-detail-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 8px 14px;
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .2px;
+    line-height: 1.4;
+}
+
+.pet-detail-status-dot {
+    width: 7px;
+    height: 7px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.pet-detail-status--available {
+    background: #E5EFE4;
+    color: #386442;
+}
+
+.pet-detail-status--reserved {
+    background: #F8ECD6;
+    color: #90651D;
+}
+
+.pet-detail-status--sold {
+    background: #EDE9E4;
+    color: #665D55;
+}
+
+.pet-detail-status--unavailable {
+    background: #F1E4E1;
+    color: #92534B;
+}
+
+.pet-detail-featured {
+    display: inline-flex;
+    padding: 8px 14px;
+    background: var(--pets-white);
+    color: var(--pets-primary-dark);
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+
+/* =============================================
+   05. GALLERY EXPAND BUTTON
+============================================= */
+
+.pet-gallery-expand {
+    position: absolute;
+    right: 20px;
+    bottom: 20px;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 1px solid rgba(255, 255, 255, .5);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .9);
+    backdrop-filter: blur(10px);
+    color: var(--pets-dark);
+    cursor: pointer;
+    transition:
+        background var(--pets-transition),
+        color var(--pets-transition),
+        transform var(--pets-transition);
+}
+
+.pet-gallery-expand:hover {
+    background: var(--pets-primary);
+    color: var(--pets-white);
+    transform: scale(1.08);
+}
+
+
+/* =============================================
+   06. GALLERY THUMBNAILS
+============================================= */
+
+.pet-gallery-thumbnails {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding: 16px 2px 8px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--pets-primary-light)
+                     transparent;
+}
+
+.pet-gallery-thumbnail {
+    flex: 0 0 92px;
+    aspect-ratio: 1;
+    padding: 4px;
+    overflow: hidden;
+    border: 2px solid transparent;
+    border-radius: 15px;
+    background: transparent;
+    cursor: pointer;
+    transition:
+        border-color var(--pets-transition),
+        transform var(--pets-transition);
+}
+
+.pet-gallery-thumbnail img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 9px;
+}
+
+.pet-gallery-thumbnail:hover {
+    border-color: var(--pets-primary-light);
+    transform: translateY(-2px);
+}
+
+.pet-gallery-thumbnail.is-active,
+.pet-gallery-thumbnail[aria-pressed="true"] {
+    border-color: var(--pets-primary);
+}
+
+.pet-gallery-caption {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 2px;
+    color: var(--pets-muted);
+    font-size: 12px;
+}
+
+.pet-gallery-caption > span:first-child {
+    font-weight: 500;
+}
+
+
+/* =============================================
+   07. PET INFORMATION
+============================================= */
+
+.pet-detail-information {
+    padding-top: 18px;
+}
+
+.pet-detail-page .pets-eyebrow {
+    display: inline-block;
+    color: var(--pets-primary);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    line-height: 1.6;
+    text-transform: uppercase;
+}
+
+.pet-detail-information h1 {
+    margin: 12px 0 10px;
+    color: var(--pets-dark);
+    font-family: var(--font-heading, Georgia, serif);
+    font-size: clamp(44px, 5vw, 76px);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -2.5px;
+    overflow-wrap: anywhere;
+}
+
+.pet-detail-subtitle {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 24px;
+    color: var(--pets-muted);
+    font-size: 15px;
+}
+
+.pet-detail-subtitle > span:nth-child(2) {
+    color: var(--pets-primary);
+}
+
+.pet-detail-description {
+    margin: 0 0 28px;
+    color: var(--pets-muted);
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
+
+/* =============================================
+   08. QUICK PET FACTS
+============================================= */
+
+.pet-detail-quick-facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.pet-detail-quick-fact {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    min-height: 85px;
+    padding: 17px 20px;
+    border: 1px solid var(--pets-border);
+    border-radius: 15px;
+    background: var(--pets-white);
+    transition:
+        border-color var(--pets-transition),
+        transform var(--pets-transition);
+}
+
+.pet-detail-quick-fact:hover {
+    border-color: var(--pets-primary-light);
+    transform: translateY(-2px);
+}
+
+.pet-detail-quick-fact > span {
+    color: var(--pets-muted);
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.pet-detail-quick-fact strong {
+    color: var(--pets-dark);
+    font-size: 15px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+
+/* =============================================
+   09. VACCINATION VERIFICATION
+============================================= */
+
+.pet-detail-verification {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 18px;
+    margin-bottom: 28px;
+    border-radius: 15px;
+    border: 1px solid transparent;
+}
+
+.pet-detail-verification.is-verified {
+    background: #EDF3E9;
+    border-color: #D9E5D4;
+    color: #41613C;
+}
+
+.pet-detail-verification.is-unverified {
+    background: #F7EFE2;
+    border-color: #E9DCC6;
+    color: #85652D;
+}
+
+.pet-detail-verification__icon {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.pet-detail-verification strong {
+    display: block;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.pet-detail-verification p {
+    margin: 5px 0 0;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+
+/* =============================================
+   10. PET PRICING
+============================================= */
+
+.pet-detail-price {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 24px 0;
+    border-top: 1px solid var(--pets-border);
+    border-bottom: 1px solid var(--pets-border);
+}
+
+.pet-detail-price > span {
+    color: var(--pets-muted);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.pet-detail-price strong {
+    color: var(--pets-primary-dark);
+    font-family: var(--font-heading, Georgia, serif);
+    font-size: clamp(30px, 3.2vw, 43px);
+    font-weight: 500;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+.pet-detail-price small {
+    color: var(--pets-muted);
+    font-size: 12px;
+}
+
+.pet-detail-availability {
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+    padding: 22px 0;
+}
+
+.pet-detail-availability p {
+    margin: 0;
+    color: var(--pets-muted);
+    font-size: 13px;
+}
+
+
+/* =============================================
+   11. ACTION BUTTONS
+============================================= */
+
+.pet-detail-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.pet-detail-page .btn {
+    min-height: 49px;
+    transition:
+        background var(--pets-transition),
+        color var(--pets-transition),
+        border-color var(--pets-transition),
+        transform var(--pets-transition),
+        box-shadow var(--pets-transition);
+}
+
+.pet-detail-page .btn:not(:disabled):hover {
+    transform: translateY(-3px);
+}
+
+.pet-detail-page .btn-primary {
+    background: var(--pets-primary);
+    border-color: var(--pets-primary);
+    color: var(--pets-white);
+}
+
+.pet-detail-page .btn-primary:not(:disabled):hover {
+    background: var(--pets-primary-dark);
+    border-color: var(--pets-primary-dark);
+    box-shadow: 0 8px 20px rgba(135, 69, 47, .15);
+}
+
+.pet-detail-page .btn-outline {
+    border-color: var(--pets-primary);
+    color: var(--pets-primary);
+    background: transparent;
+}
+
+.pet-detail-page .btn-outline:not(:disabled):hover {
+    background: var(--pets-primary);
+    color: var(--pets-white);
+}
+
+.pet-detail-actions > .btn:first-child {
+    flex: 1 1 210px;
+    justify-content: center;
+    gap: 12px;
+}
+
+.pet-share-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+}
+
+.pet-share-feedback {
+    padding: 12px 15px;
+    margin-top: 12px;
+    border-radius: 10px;
+    background: var(--pets-cream);
+    color: var(--pets-dark);
+    font-size: 12px;
+}
+
+
+/* =============================================
+   12. RESPONSIBLE OWNERSHIP NOTICE
+============================================= */
+
+.pet-detail-reassurance {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-top: 26px;
+    padding: 20px 0 0;
+    border-top: 1px solid var(--pets-border);
+}
+
+.pet-detail-reassurance > span {
+    color: var(--pets-primary);
+    font-size: 32px;
+    line-height: 1;
+}
+
+.pet-detail-reassurance p {
+    margin: 0;
+    color: var(--pets-muted);
+    font-size: 12px;
+}
+
+
+/* =============================================
+   13. SECTION NAVIGATION
+============================================= */
+
+.pet-detail-section-navigation {
+    background: var(--pets-white);
+    border-top: 1px solid var(--pets-border);
+    border-bottom: 1px solid var(--pets-border);
+}
+
+.pet-detail-section-links {
+    display: flex;
+    align-items: center;
+    gap: clamp(20px, 3vw, 45px);
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.pet-detail-section-links::-webkit-scrollbar {
+    display: none;
+}
+
+.pet-detail-section-links a {
+    position: relative;
+    flex-shrink: 0;
+    padding: 22px 0;
+    color: var(--pets-muted);
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color var(--pets-transition);
+}
+
+.pet-detail-section-links a::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    border-radius: 3px 3px 0 0;
+    background: var(--pets-primary);
+    transform: scaleX(0);
+    transition: transform var(--pets-transition);
+}
+
+.pet-detail-section-links a:hover,
+.pet-detail-section-links a.is-active,
+.pet-detail-section-links a[aria-current="location"] {
+    color: var(--pets-primary);
+}
+
+.pet-detail-section-links a.is-active::after,
+.pet-detail-section-links a[aria-current="location"]::after {
+    transform: scaleX(1);
+}
+
+
+/* =============================================
+   14. PROFILE CONTENT LAYOUT
+============================================= */
+
+.pet-detail-body {
+    padding-top: 55px;
+    padding-bottom: 70px;
+}
+
+.pet-detail-body-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr)
+                           minmax(280px, 340px);
+    align-items: start;
+    gap: 30px;
+}
+
+.pet-detail-main-content {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    min-width: 0;
+}
+
+.pet-information-card {
+    padding: clamp(25px, 3.5vw, 45px);
+    border: 1px solid var(--pets-border);
+    border-radius: 24px;
+    background: var(--pets-white);
+}
+
+.pet-information-card h2 {
+    margin: 10px 0 20px;
+    color: var(--pets-dark);
+    font-family: var(--font-heading, Georgia, serif);
+    font-size: clamp(27px, 3vw, 40px);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -.8px;
+    overflow-wrap: anywhere;
+}
+
+.pet-information-card > p {
+    margin: 0 0 20px;
+    color: var(--pets-muted);
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.pet-information-card > p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* =============================================
+   15. DETAILED PET CHARACTERISTICS
+============================================= */
+
+.pet-information-facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 25px 0 0;
+    border-top: 1px solid var(--pets-border);
+}
+
+.pet-information-fact {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 18px 12px 18px 0;
+    border-bottom: 1px solid var(--pets-border);
+}
+
+.pet-information-fact dt {
+    color: var(--pets-muted);
+    font-size: 12px;
+}
+
+.pet-information-fact dd {
+    margin: 0;
+    color: var(--pets-dark);
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+
+/* =============================================
+   16. INFORMATION NOTES
+============================================= */
+
+.pet-information-note {
+    margin-top: 25px;
+    padding: 20px 23px;
+    border-left: 3px solid var(--pets-primary);
+    border-radius: 0 12px 12px 0;
+    background: var(--pets-cream);
+}
+
+.pet-information-note strong {
+    display: block;
+    color: var(--pets-dark);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.pet-information-note p {
+    margin: 7px 0 0;
+    color: var(--pets-muted);
+    font-size: 13px;
+}
+
+.pet-information-card > .pets-text-link {
+    margin-top: 22px;
+}
+
+
+/* =============================================
+   17. HEALTH AND VACCINATION
+============================================= */
+
+.pet-health-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.pet-health-item {
+    padding: 23px;
+    border: 1px solid var(--pets-border);
+    border-radius: 17px;
+    background: var(--pets-background);
+}
+
+.pet-health-item__icon {
+    display: grid;
+    place-items: center;
+    width: 43px;
+    height: 43px;
+    margin-bottom: 17px;
+    border-radius: 50%;
+    background: var(--pets-soft);
+    color: var(--pets-primary-dark);
+    font-size: 23px;
+}
+
+.pet-health-item h3 {
+    margin: 0 0 10px;
+    color: var(--pets-dark);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.pet-health-item p {
+    margin: 0;
+    color: var(--pets-muted);
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.pet-health-verification {
+    display: inline-flex;
+    padding: 7px 11px;
+    margin-top: 15px;
+    border-radius: 100px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.pet-health-verification.is-verified {
+    background: #E5EFE4;
+    color: #386442;
+}
+
+.pet-health-verification.is-unverified {
+    background: #F8ECD6;
+    color: #90651D;
+}
+
+
+/* =============================================
+   18. RELATED CARE LINKS
+============================================= */
+
+.pet-care-links {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.pet-care-links a {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+    padding: 20px 16px;
+    border: 1px solid var(--pets-border);
+    border-radius: 14px;
+    background: var(--pets-background);
+    color: var(--pets-dark);
+    text-decoration: none;
+    transition:
+        background var(--pets-transition),
+        border-color var(--pets-transition),
+        transform var(--pets-transition);
+}
+
+.pet-care-links a:hover {
+    transform: translateY(-4px);
+    border-color: var(--pets-primary-light);
+    background: var(--pets-soft);
+}
+
+.pet-care-links strong {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.pet-care-links a > span {
+    color: var(--pets-primary-dark);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+
+/* =============================================
+   19. PET ENQUIRY CARD
+============================================= */
+
+.pet-enquiry-card {
+    border-color: #DCC4B7;
+    background: linear-gradient(
+        155deg,
+        #FFFFFF 65%,
+        #FBF4EF 100%
+    );
+}
+
+.pet-enquiry-preview {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 18px;
+    margin: 25px 0;
+    border: 1px solid var(--pets-border);
+    border-radius: 18px;
+    background: var(--pets-background);
+}
+
+.pet-enquiry-preview > img {
+    width: 100px;
+    height: 110px;
+    flex-shrink: 0;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.pet-enquiry-preview > div {
+    min-width: 0;
+}
+
+.pet-enquiry-preview small {
+    display: block;
+    color: var(--pets-primary);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+.pet-enquiry-preview h3 {
+    margin: 7px 0 4px;
+    font-family: var(--font-heading, Georgia, serif);
+    font-size: 27px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+.pet-enquiry-preview p {
+    margin: 0 0 7px;
+    color: var(--pets-muted);
+    font-size: 12px;
+}
+
+.pet-enquiry-preview strong {
+    color: var(--pets-primary-dark);
+    font-size: 15px;
+}
+
+
+/* =============================================
+   20. GUEST ENQUIRY NOTICE
+============================================= */
+
+.pet-enquiry-guest-notice {
+    padding: 20px;
+    margin-bottom: 25px;
+    border-radius: 14px;
+    background: var(--pets-cream);
+}
+
+.pet-enquiry-guest-notice strong {
+    color: var(--pets-dark);
+    font-size: 14px;
+}
+
+.pet-enquiry-guest-notice p {
+    margin: 6px 0 10px;
+    color: var(--pets-muted);
+    font-size: 13px;
+}
+
+
+/* =============================================
+   21. ENQUIRY FORM
+============================================= */
+
+.pet-enquiry-form {
+    display: flex;
+    flex-direction: column;
+    gap: 23px;
+}
+
+.pet-enquiry-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.pet-form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+}
+
+.pet-form-field--full {
+    grid-column: 1 / -1;
+}
+
+.pet-form-field label {
+    color: var(--pets-dark);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.pet-form-field input,
+.pet-form-field textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 14px 16px;
+    border: 1px solid var(--pets-border);
+    border-radius: 11px;
+    background: var(--pets-white);
+    color: var(--pets-dark);
+    font-size: 14px;
+    outline: none;
+    transition:
+        border-color var(--pets-transition),
+        box-shadow var(--pets-transition);
+}
+
+.pet-form-field input {
+    min-height: 49px;
+}
+
+.pet-form-field textarea {
+    min-height: 150px;
+    line-height: 1.7;
+    resize: vertical;
+}
+
+.pet-form-field input::placeholder,
+.pet-form-field textarea::placeholder {
+    color: #92877E;
+    font-size: 13px;
+}
+
+.pet-form-field input:hover,
+.pet-form-field textarea:hover {
+    border-color: #CBBBAE;
+}
+
+.pet-form-field input:focus,
+.pet-form-field textarea:focus {
+    border-color: var(--pets-primary);
+    box-shadow: 0 0 0 4px rgba(173, 98, 70, .10);
+}
+
+.pet-form-field input[aria-invalid="true"],
+.pet-form-field textarea[aria-invalid="true"] {
+    border-color: #B95047;
+    box-shadow: 0 0 0 3px rgba(185, 80, 71, .08);
+}
+
+.pet-form-field input:disabled,
+.pet-form-field textarea:disabled {
+    background: #F0EDE9;
+    color: var(--pets-muted);
+    cursor: not-allowed;
+}
+
+.pet-form-field small {
+    color: var(--pets-muted);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.pet-character-count {
+    align-self: flex-end;
+    font-variant-numeric: tabular-nums;
+}
+
+.pet-character-count.is-limit {
+    color: #B95047;
+    font-weight: 600;
+}
+
+
+/* =============================================
+   22. CONTACT CONSENT
+============================================= */
+
+.pet-enquiry-consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    cursor: pointer;
+}
+
+.pet-enquiry-consent input {
+    appearance: auto;
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    margin: 3px 0 0;
+    accent-color: var(--pets-primary);
+    cursor: pointer;
+}
+
+.pet-enquiry-consent span {
+    color: var(--pets-muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.pet-enquiry-consent input:disabled {
+    cursor: not-allowed;
+}
+
+
+/* =============================================
+   23. ENQUIRY DISCLAIMER
+============================================= */
+
+.pet-enquiry-notice {
+    padding: 18px 20px;
+    border: 1px solid var(--pets-border);
+    border-radius: 12px;
+    background: var(--pets-background);
+}
+
+.pet-enquiry-notice strong {
+    color: var(--pets-dark);
+    font-size: 13px;
+}
+
+.pet-enquiry-notice p {
+    margin: 6px 0 0;
+    color: var(--pets-muted);
+    font-size: 12px;
+}
+
+
+/* =============================================
+   24. FORM FEEDBACK
+============================================= */
+
+.pet-enquiry-feedback {
+    padding: 18px 20px;
+    border: 1px solid var(--pets-border);
+    border-radius: 12px;
+    background: var(--pets-cream);
+    font-size: 13px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.pet-enquiry-feedback.is-success {
+    border-color: #C9DDC7;
+    background: #EDF4EA;
+    color: #365E3A;
+}
+
+.pet-enquiry-feedback.is-error {
+    border-color: #E8C5BF;
+    background: #FBEEEB;
+    color: #9A4139;
+}
+
+.pet-enquiry-feedback p {
+    margin: 0;
+}
+
+.pet-enquiry-feedback .btn {
+    margin-top: 15px;
+}
+
+.pet-enquiry-feedback a:not(.btn) {
+    color: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+
+/* =============================================
+   25. ENQUIRY SUBMISSION BUTTON
+============================================= */
+
+.pet-enquiry-submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 54px !important;
+    font-size: 14px;
+}
+
+.pet-enquiry-submit:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.pet-enquiry-submit.is-loading {
+    pointer-events: none;
+}
+
+.pet-enquiry-submit.is-loading::before {
+    content: "";
+    display: block;
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    border: 2px solid rgba(255, 255, 255, .35);
+    border-top-color: #FFFFFF;
+    border-radius: 50%;
+    animation: pet-enquiry-spin .7s linear infinite;
+}
+
+.pet-enquiry-submit.is-loading > span:last-child {
+    display: none;
+}
+
+@keyframes pet-enquiry-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.pet-enquiry-form noscript p {
+    margin: 0;
+    color: var(--pets-muted);
+    font-size: 12px;
+}
+
+
+/* =============================================
+   26. PROFILE SIDEBAR
+============================================= */
+
+.pet-detail-sidebar {
+    position: sticky;
+    top: 125px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+}
+
+.pet-sidebar-card {
+    padding: 27px;
+    border: 1px solid var(--pets-border);
+    border-radius: 20px;
+    background: var(--pets-white);
+}
+
+.pet-sidebar-card h3 {
+    margin: 10px 0 15px;
+    font-family: var(--font-heading, Georgia, serif);
+    color: var(--pets-dark);
+    font-size: 27px;
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -.4px;
+}
+
+.pet-sidebar-card > p {
+    margin: 0 0 20px;
+    color: var(--pets-muted);
+    font-size: 13px;
+}
+
+.pet-sidebar-card > .btn {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.pet-sidebar-card--cream {
+    background: var(--pets-cream);
+    border-color: transparent;
+}
+
+.pet-sidebar-card--dark {
+    background: #3D3029;
+    border-color: transparent;
+}
+
+.pet-sidebar-card--dark .pets-eyebrow {
+    color: #E7B39D;
+}
+
+.pet-sidebar-card--dark h3 {
+    color: var(--pets-white);
+}
+
+.pet-sidebar-card--dark > p {
+    color: #DED1C8;
+}
+
+.pet-sidebar-card--dark .btn-outline {
+    border-color: #CBB2A3;
+    color: var(--pets-white);
+}
+
+.pet-sidebar-card--dark .btn-outline:hover {
+    border-color: var(--pets-primary);
+    background: var(--pets-primary);
+}
+
+
+/* =============================================
+   27. ENQUIRY PROCESS
+============================================= */
+
+.pet-sidebar-process {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    margin: 25px 0;
+}
+
+.pet-sidebar-step {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+}
+
+.pet-sidebar-step:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 40px;
+    bottom: -18px;
+    left: 18px;
+    width: 1px;
+    background: var(--pets-border);
+}
+
+.pet-sidebar-step > span {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 37px;
+    height: 37px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--pets-soft);
+    color: var(--pets-primary-dark);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.pet-sidebar-step strong {
+    display: block;
+    margin-top: 2px;
+    color: var(--pets-dark);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.pet-sidebar-step p {
+    margin: 5px 0 0;
+    color: var(--pets-muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+
+/* =============================================
+   28. RESPONSIBLE OWNERSHIP CHECKLIST
+============================================= */
+
+.pet-readiness-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 0;
+    margin: 20px 0 0;
+    list-style: none;
+}
+
+.pet-readiness-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: var(--pets-muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.pet-readiness-list li::before {
+    content: "✓";
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--pets-soft);
+    color: var(--pets-primary-dark);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+
+/* =============================================
+   29. RELATED PETS
+============================================= */
+
+.pet-related-section {
+    padding: 65px 0;
+    border-top: 1px solid var(--pets-border);
+    background: var(--pets-cream);
+}
+
+.pet-related-section .pets-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 25px;
+    margin-bottom: 35px;
+}
+
+.pet-related-section .pets-section-heading h2 {
+    margin: 10px 0;
+    font-family: var(--font-heading, Georgia, serif);
+    font-size: clamp(30px, 4vw, 48px);
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.pet-related-section .pets-section-heading p {
+    margin: 0;
+    color: var(--pets-muted);
+    font-size: 14px;
+}
+
+.pet-related-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 22px;
+}
+
+.pet-related-grid > * {
+    min-width: 0;
+}
+
+
+/* =============================================
+   30. FINAL CALL TO ACTION
+============================================= */
+
+.pet-detail-final-section {
+    padding-top: 70px;
+}
+
+.pet-detail-final-section .pets-final-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 35px;
+    padding: clamp(30px, 5vw, 65px);
+    border: 1px solid #E2CEC1;
+    border-radius: 28px;
+    background: linear-gradient(
+        120deg,
+        #F3E3DB,
+        #F8EFE6
+    );
+}
+
+.pet-detail-final-section .pets-final-cta h2 {
+    margin: 10px 0 15px;
+    color: var(--pets-dark);
+    font-family: var(--font-heading, Georgia, serif);
+    font-size: clamp(30px, 4vw, 48px);
+    font-weight: 500;
+    line-height: 1.15;
+}
+
+.pet-detail-final-section .pets-final-cta p {
+    max-width: 550px;
+    margin: 0;
+    color: var(--pets-muted);
+    font-size: 14px;
+}
+
+.pet-detail-final-section .pets-final-cta__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+
+/* =============================================
+   31. PHOTOGRAPHY LIGHTBOX
+============================================= */
+
+.pet-gallery-dialog {
+    position: fixed;
+    inset: 0;
+    width: min(1050px, calc(100% - 40px));
+    max-width: none;
+    max-height: calc(100dvh - 40px);
+    padding: 0;
+    margin: auto;
+    overflow: auto;
+    border: none;
+    border-radius: 22px;
+    background: #211B17;
+    color: var(--pets-white);
+}
+
+.pet-gallery-dialog:not([open]) {
+    display: none;
+}
+
+.pet-gallery-dialog[open] {
+    animation: pet-lightbox-enter .3s ease both;
+}
+
+.pet-gallery-dialog::backdrop {
+    background: rgba(25, 19, 16, .88);
+    backdrop-filter: blur(8px);
+}
+
+@keyframes pet-lightbox-enter {
+    from {
+        opacity: 0;
+        transform: scale(.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.pet-gallery-dialog__content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 300px;
+    padding: 25px;
+}
+
+.pet-gallery-dialog__content > img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 72dvh;
+    object-fit: contain;
+    border-radius: 12px;
+}
+
+
+/* Lightbox controls */
+
+.pet-gallery-dialog__close,
+.pet-gallery-dialog__previous,
+.pet-gallery-dialog__next {
+    position: absolute;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border: 1px solid rgba(255, 255, 255, .2);
+    border-radius: 50%;
+    background: rgba(33, 27, 23, .78);
+    color: #FFFFFF;
+    backdrop-filter: blur(8px);
+    cursor: pointer;
+    transition:
+        background var(--pets-transition),
+        transform var(--pets-transition);
+}
+
+.pet-gallery-dialog__close {
+    top: 15px;
+    right: 15px;
+    font-size: 28px;
+}
+
+.pet-gallery-dialog__previous {
+    top: 50%;
+    left: 15px;
+    transform: translateY(-50%);
+    font-size: 21px;
+}
+
+.pet-gallery-dialog__next {
+    top: 50%;
+    right: 15px;
+    transform: translateY(-50%);
+    font-size: 21px;
+}
+
+.pet-gallery-dialog__close:hover,
+.pet-gallery-dialog__previous:hover,
+.pet-gallery-dialog__next:hover {
+    background: var(--pets-primary);
+}
+
+.pet-gallery-dialog__caption {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    padding-top: 20px;
+    color: #E4D8CF;
+    font-size: 13px;
+}
+
+
+/* =============================================
+   32. KEYBOARD ACCESSIBILITY
+============================================= */
+
+.pet-detail-page button:focus-visible,
+.pet-detail-page a:focus-visible,
+.pet-detail-page input:focus-visible,
+.pet-detail-page textarea:focus-visible {
+    outline: 2px solid var(--pets-primary);
+    outline-offset: 4px;
+}
+
+.pet-gallery-dialog button:focus-visible {
+    outline-color: #FFFFFF;
+}
+
+
+/* =============================================
+   33. LARGE DESKTOP
+============================================= */
+
+@media (min-width: 1600px) {
+
+    .pet-detail-layout {
+        gap: 90px;
+    }
+
+    .pet-detail-body-layout {
+        grid-template-columns: minmax(0, 1fr)
+                               380px;
+        gap: 40px;
+    }
+
+    .pet-information-card {
+        padding: 45px;
+    }
+
+    .pet-sidebar-card {
+        padding: 32px;
+    }
+}
+
+
+/* =============================================
+   34. SMALL DESKTOP
+============================================= */
+
+@media (max-width: 1200px) {
+
+    .pet-detail-layout {
+        gap: 35px;
+    }
+
+    .pet-detail-body-layout {
+        grid-template-columns: minmax(0, 1fr)
+                               290px;
+        gap: 22px;
+    }
+
+    .pet-sidebar-card {
+        padding: 23px;
+    }
+
+    .pet-care-links {
+        grid-template-columns: 1fr;
+    }
+
+    .pet-detail-final-section .pets-final-cta__actions {
+        flex-direction: column;
+    }
+}
+
+
+/* =============================================
+   35. TABLET
+============================================= */
+
+@media (max-width: 1000px) {
+
+    .pet-detail-layout {
+        gap: 25px;
+    }
+
+    .pet-detail-information h1 {
+        font-size: clamp(38px, 5vw, 56px);
+        letter-spacing: -1.5px;
+    }
+
+    .pet-detail-main-image {
+        aspect-ratio: 3 / 4;
+    }
+
+    .pet-detail-quick-fact {
+        padding: 15px;
+    }
+
+    .pet-detail-body-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .pet-detail-sidebar {
+        position: static;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: stretch;
+    }
+
+    .pet-care-links {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .pet-related-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* =============================================
+   36. MOBILE AND SMALL TABLETS
+============================================= */
+
+@media (max-width: 768px) {
+
+    .pet-detail-page {
+        padding-bottom: 50px;
+    }
+
+    .pet-detail-page [id] {
+        scroll-margin-top: 110px;
+    }
+
+    .pet-detail-navigation {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding-top: 25px;
+        padding-bottom: 25px;
+    }
+
+    .pet-detail-layout {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .pet-detail-overview {
+        padding-bottom: 40px;
+    }
+
+    .pet-detail-main-image {
+        aspect-ratio: 4 / 4.2;
+        border-radius: 22px;
+    }
+
+    .pet-detail-information {
+        padding-top: 0;
+    }
+
+    .pet-detail-information h1 {
+        font-size: clamp(40px, 8vw, 60px);
+    }
+
+    .pet-detail-description {
+        font-size: 14px;
+    }
+
+    .pet-detail-section-links {
+        gap: 25px;
+    }
+
+    .pet-detail-section-links a {
+        padding: 18px 0;
+        font-size: 12px;
+    }
+
+    .pet-detail-body {
+        padding-top: 35px;
+        padding-bottom: 40px;
+    }
+
+    .pet-detail-main-content {
+        gap: 18px;
+    }
+
+    .pet-information-card {
+        padding: 25px;
+        border-radius: 19px;
+    }
+
+    .pet-care-links {
+        grid-template-columns: 1fr;
+    }
+
+    .pet-related-section {
+        padding: 40px 0;
+    }
+
+    .pet-related-section .pets-section-heading {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+    }
+
+    .pet-related-grid {
+        gap: 15px;
+    }
+
+    .pet-detail-final-section {
+        padding-top: 40px;
+    }
+
+    .pet-detail-final-section .pets-final-cta {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 25px;
+        border-radius: 22px;
+    }
+
+    .pet-detail-final-section .pets-final-cta__actions {
+        flex-direction: row;
+        justify-content: flex-start;
+        flex-shrink: 1;
+    }
+}
+
+
+/* =============================================
+   37. SMALL MOBILE
+============================================= */
+
+@media (max-width: 480px) {
+
+    .pet-detail-navigation .breadcrumbs {
+        font-size: 11px;
+        gap: 8px;
+    }
+
+    .pet-detail-main-image {
+        aspect-ratio: 4 / 4.5;
+        border-radius: 18px;
+    }
+
+    .pet-detail-image-badges {
+        top: 13px;
+        left: 13px;
+        right: 13px;
+    }
+
+    .pet-detail-status,
+    .pet-detail-featured {
+        padding: 7px 10px;
+        font-size: 10px;
+    }
+
+    .pet-gallery-expand {
+        right: 13px;
+        bottom: 13px;
+        width: 40px;
+        height: 40px;
+    }
+
+    .pet-gallery-thumbnails {
+        gap: 8px;
+        padding-top: 12px;
+    }
+
+    .pet-gallery-thumbnail {
+        flex-basis: 72px;
+        border-radius: 12px;
+    }
+
+    .pet-gallery-thumbnail img {
+        border-radius: 7px;
+    }
+
+    .pet-detail-information h1 {
+        font-size: 42px;
+        letter-spacing: -1px;
+    }
+
+    .pet-detail-quick-facts {
+        gap: 9px;
+    }
+
+    .pet-detail-quick-fact {
+        min-height: 75px;
+        padding: 13px;
+    }
+
+    .pet-detail-quick-fact strong {
+        font-size: 13px;
+    }
+
+    .pet-detail-quick-fact > span {
+        font-size: 10px;
+    }
+
+    .pet-detail-actions {
+        flex-direction: column;
+    }
+
+    .pet-detail-actions > .btn:first-child {
+        flex: initial;
+    }
+
+    .pet-detail-actions > .btn {
+        width: 100%;
+    }
+
+    .pet-information-card {
+        padding: 22px 18px;
+        border-radius: 17px;
+    }
+
+    .pet-information-card h2 {
+        font-size: 28px;
+    }
+
+    .pet-information-fact {
+        padding: 15px 10px 15px 0;
+    }
+
+    .pet-information-fact dd {
+        font-size: 13px;
+    }
+
+    .pet-health-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pet-health-item {
+        padding: 20px;
+    }
+
+    .pet-information-note {
+        padding: 16px;
+    }
+
+    .pet-enquiry-preview {
+        gap: 13px;
+        padding: 13px;
+    }
+
+    .pet-enquiry-preview > img {
+        width: 75px;
+        height: 90px;
+    }
+
+    .pet-enquiry-preview h3 {
+        font-size: 23px;
+    }
+
+    .pet-enquiry-preview small {
+        font-size: 8px;
+    }
+
+    .pet-enquiry-fields {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .pet-form-field input,
+    .pet-form-field textarea {
+        font-size: 16px;
+        padding: 13px;
+    }
+
+    .pet-detail-sidebar {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .pet-sidebar-card {
+        padding: 24px;
+    }
+
+    .pet-related-grid {
+        gap: 10px;
+    }
+
+    .pet-detail-final-section .pets-final-cta {
+        padding: 28px 22px;
+    }
+
+    .pet-detail-final-section .pets-final-cta__actions {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .pet-detail-final-section .pets-final-cta__actions .btn {
+        width: 100%;
+    }
+
+    .pet-gallery-dialog {
+        width: calc(100% - 20px);
+        max-height: calc(100dvh - 20px);
+        border-radius: 15px;
+    }
+
+    .pet-gallery-dialog__content {
+        min-height: 220px;
+        padding: 15px;
+    }
+
+    .pet-gallery-dialog__content > img {
+        max-height: 75dvh;
+    }
+
+    .pet-gallery-dialog__close,
+    .pet-gallery-dialog__previous,
+    .pet-gallery-dialog__next {
+        width: 37px;
+        height: 37px;
+    }
+
+    .pet-gallery-dialog__close {
+        top: 8px;
+        right: 8px;
+    }
+
+    .pet-gallery-dialog__previous {
+        left: 8px;
+    }
+
+    .pet-gallery-dialog__next {
+        right: 8px;
+    }
+}
+
+
+/* =============================================
+   38. EXTRA SMALL DEVICES
+============================================= */
+
+@media (max-width: 360px) {
+
+    .pet-detail-information h1 {
+        font-size: 36px;
+    }
+
+    .pet-related-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pet-detail-verification {
+        padding: 13px;
+        gap: 10px;
+    }
+
+    .pet-information-card {
+        padding: 20px 15px;
+    }
+
+    .pet-enquiry-preview > img {
+        width: 65px;
+        height: 80px;
+    }
+
+    .pet-enquiry-preview h3 {
+        font-size: 20px;
+    }
+}
+
+
+/* =============================================
+   39. REDUCED MOTION ACCESSIBILITY
+============================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .pet-detail-page *,
+    .pet-detail-page *::before,
+    .pet-detail-page *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .pet-detail-main-image:hover > img,
+    .pet-gallery-thumbnail:hover,
+    .pet-detail-quick-fact:hover,
+    .pet-care-links a:hover,
+    .pet-detail-page .btn:hover {
+        transform: none;
+    }
+
+}
+
+/* =============================================
+   PHASE 5E.5 — JAVASCRIPT INTERACTION STATES
+============================================= */
+
+.pet-detail-main-image > img,
+.pet-gallery-dialog__content > img {
+    touch-action: pan-y pinch-zoom;
+}
+
+.pet-share-button:disabled {
+    opacity: .65;
+    cursor: wait;
+}
+
+.pet-share-feedback {
+    overflow-wrap: anywhere;
+}
+
+.pet-enquiry-feedback:focus {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+}
+
+.pet-enquiry-consent input[aria-invalid="true"] {
+    outline: 2px solid #B95047;
+    outline-offset: 3px;
+}
+
+.pet-enquiry-form[aria-busy="true"] {
+    cursor: progress;
+}
+
+.pet-enquiry-form[aria-busy="true"] input,
+.pet-enquiry-form[aria-busy="true"] textarea {
+    cursor: wait;
+}
+
+.pet-gallery-thumbnail:focus-visible {
+    outline: 2px solid var(--pets-primary);
+    outline-offset: 2px;
+}

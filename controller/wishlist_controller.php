@@ -1,0 +1,95 @@
+<?php
+class WishlistController extends BaseController
+{
+    private function submission()
+    {
+        if (!Auth::validateSession()) {
+            $this->json(['success' => false, 'message' => 'Please log in to continue.', 'login_url' => url('login')], 401);
+        }
+        if (!$this->isPost()) {
+            header('Allow: POST');
+            $this->json(['success' => false, 'message' => 'Method not allowed.'], 405);
+        }
+        if (!Security::verifyCsrf($_POST['csrf_token'] ?? $_SERVER['HTTP_X_CSRF_TOKEN'] ?? '')) {
+            $this->json(['success' => false, 'message' => 'Your security token has expired. Refresh the page and try again.'], 403);
+        }
+
+        foreach ($_POST as $value) {
+            if (!is_string($value)) {
+                $this->json([
+                    'success' => false,
+                    'message' => 'Invalid submission.'
+                ], 400);
+            }
+        }
+
+        return Auth::id();
+    }
+
+    private function respond($result)
+    {
+        $this->json(
+            $result,
+            $result['success'] ? 200 : 422
+        );
+    }
+
+    public function index()
+    {
+        Auth::requireLogin();
+
+        header('Cache-Control: no-store');
+
+        $action = new WishlistAction();
+        $content = new ContentClass();
+
+        $this->view('pages/wishlist', [
+            'pageTitle' => 'My Wishlist',
+            'wishlist' =>
+                $action->getWishlist(Auth::id()),
+
+            'settings' =>
+                $content->getPublicSettings()
+        ]);
+    }
+
+    public function toggle()
+    {
+        $userId = $this->submission();
+        $action = new WishlistAction();
+
+        $this->respond(
+            $action->toggle($userId, $_POST)
+        );
+    }
+
+    public function remove()
+    {
+        $userId = $this->submission();
+        $action = new WishlistAction();
+
+        $this->respond(
+            $action->remove($userId, $_POST)
+        );
+    }
+
+    public function clear()
+    {
+        $userId = $this->submission();
+        $action = new WishlistAction();
+
+        $this->respond(
+            $action->clear($userId)
+        );
+    }
+
+    public function moveToCart()
+    {
+        $userId = $this->submission();
+        $action = new WishlistAction();
+
+        $this->respond(
+            $action->moveToCart($userId, $_POST)
+        );
+    }
+}

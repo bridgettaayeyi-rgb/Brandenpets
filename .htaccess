@@ -1,0 +1,6 @@
+Options -Indexes
+DirectoryIndex index.php
+
+<FilesMatch "(?i)(^\.|\.(sql|ini|log|bak|zip)$|^backend_.*_test\.php$|^create_super_admin\.php$)">
+    Require all denied
+</FilesMatch>
